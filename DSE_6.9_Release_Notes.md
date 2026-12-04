@@ -21,6 +21,7 @@ If you're developing applications, please refer to the [Java Driver documentatio
 * Improved logging/monitoring for commit log replay. (DSP-25212)
 * Added metrics and StatusLogger diagnostics to track and identify write stalls waiting in TPC queues during memtable flushes. (DSP-25242)
 * Fixed an issue where a table whose bloom filter would exceed 16GB made background compaction fail and retry in an endless loop. (DSP-25293)
+* Fixed an issue where tables configured with TimeWindowCompactionStrategy and unsafe_aggressive_sstable_expiration=true did not drop fully expired SSTables during background compactions, causing repeated compactions and excessive disk usage. (DSP-25268)
 
 ## 6.9.27 DSE Docker
 * Added missing numactl utilities to Docker images for performance improvements when running on NUMA nodes. (DSP-25369)
