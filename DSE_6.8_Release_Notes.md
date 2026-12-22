@@ -4,6 +4,44 @@ Components that are indicated with an asterisk (&ast;) (if any) are known to be 
 
 Release notes for versions prior to 6.8.4 can be found [here](https://docs.datastax.com/en/dse/6.8/dse-admin/datastax_enterprise/releaseNotes/RNdse.html).
 
+# Release notes for 6.8.68
+8 January 2027
+
+## Components versions for DSE 6.8.68
+ * Apache Solr™ 6.0.1.4.3027&ast;
+ * Apache Spark™ 2.4.0.52&ast;
+ * Apache TinkerPop™ 3.4.14-20260904-0b8cd768
+ * Apache Tomcat® 9.0.124&ast;
+ * DSE Java Driver 1.10.0-dse-20241015 (DSE *internal-only* version)
+ * Netty 4.1.137.1.dse
+ * Spark JobServer 0.8.0.57
+
+**NOTE**: above-listed DSE Java Driver is an _internal-version_ only.
+If you're developing applications, please refer to the [Java Driver documentation](https://docs.datastax.com/en/driver-matrix/doc/java-drivers.html) to choose an appropriate version.
+
+## 6.8.68 DSE Core
+* Fixed TimeWindowCompactionStrategy rewriting fully expired SSTables instead of dropping them during background compactions when unsafe_aggressive_sstable_expiration is enabled. (DSP-25268)
+* Fixed backup task retry failing after a partial upload. (DSP-25405)
+
+## 6.8.68 DSE Search
+* Fixed inconsistent data when performing SOLR range queries on string fields. (DSP-25233)
+* Removed Jetty support from DSE Search to use Tomcat instead. (DSP-25407)
+
+## 6.8.68 DSE Spark
+* Fixed DSE Analytics Spark master election by retaining DSE_GOSSIP_STATE of nodes. (DSP-25406)
+
+## 6.8.68 DSE Security
+* SSL endpoint verification can now be done on host names instead of IPs: set endpoint_verification_mode: trusted_reverse_dns (default ip). (DSP-24887)
+* Enhanced the user experience of the nodetool reloadssl command. (DSP-25349)
+
+## 6.8.68 DSE CVE
+* Upgraded snappy-java to 1.1.10.12. (DSP-25301, [CVE-2026-90559](https://nvd.nist.gov/vuln/detail/CVE-2026-90559), [CVE-2026-116590](https://nvd.nist.gov/vuln/detail/CVE-2026-116590), [CVE-2026-93451](https://nvd.nist.gov/vuln/detail/CVE-2026-93451), [CVE-2026-93452](https://nvd.nist.gov/vuln/detail/CVE-2026-93452))
+* Upgrade mssql-jdbc to 13.6.3.jre8. (DSP-25355, [CVE-2025-59250](https://nvd.nist.gov/vuln/detail/CVE-2025-59250))
+* Upgraded org.apache.httpcomponents.client5:httpclient5 to 5.6.4, org.apache.httpcomponents.core5:httpcore5 to 5.4.3 and org.apache.httpcomponents.core5:httpcore5-h2 to 5.4.3. (DSP-25366, [CVE-2026-64607](https://nvd.nist.gov/vuln/detail/CVE-2026-64607), [CVE-2026-71290](https://nvd.nist.gov/vuln/detail/CVE-2026-71290), [CVE-2026-54399](https://nvd.nist.gov/vuln/detail/CVE-2026-54399), [CVE-2026-54428](https://nvd.nist.gov/vuln/detail/CVE-2026-54428))
+* Upgraded compress-lzf to version 1.2.0. (DSP-25373, [CVE-2026-109395](https://nvd.nist.gov/vuln/detail/CVE-2026-109395))
+* Upgraded tomcat to version 9.0.124. (DSP-25439, [CVE-2026-106012](https://nvd.nist.gov/vuln/detail/CVE-2026-106012), [CVE-2026-116561](https://nvd.nist.gov/vuln/detail/CVE-2026-116561), [CVE-2026-116830](https://nvd.nist.gov/vuln/detail/CVE-2026-116830), [CVE-2026-117517](https://nvd.nist.gov/vuln/detail/CVE-2026-117517), [CVE-2026-118028](https://nvd.nist.gov/vuln/detail/CVE-2026-118028), [CVE-2026-118233](https://nvd.nist.gov/vuln/detail/CVE-2026-118233), [CVE-2026-118436](https://nvd.nist.gov/vuln/detail/CVE-2026-118436), [CVE-2026-121649](https://nvd.nist.gov/vuln/detail/CVE-2026-121649))
+* Upgrade conscrypt-openjdk-uber to 2.10.0. (DSP-25456, [CVE-2026-132784](https://nvd.nist.gov/vuln/detail/CVE-2026-132784))
+
 # Release notes for 6.8.67
 9 November 2026
 
