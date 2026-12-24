@@ -5,7 +5,7 @@ Components that are indicated with an asterisk (&ast;) (if any) are known to be 
 Release notes for versions prior to 6.8.4 can be found [here](https://docs.datastax.com/en/dse/6.8/dse-admin/datastax_enterprise/releaseNotes/RNdse.html).
 
 # Release notes for 6.8.68
-8 January 2027
+24 December 2026
 
 ## Components versions for DSE 6.8.68
  * Apache Solr™ 6.0.1.4.3027&ast;
